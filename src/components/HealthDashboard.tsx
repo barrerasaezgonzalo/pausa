@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Info } from "lucide-react";
-import AdviceChecklist from "@/components/AdviceChecklist";
+import { Info, Pause } from "lucide-react";
 import DeleteConfirmModal from "@/components/DeleteConfirmModal";
 import HealthLogCard from "@/components/HealthLogCard";
 import SessionControls from "@/components/SessionControls";
@@ -86,48 +85,55 @@ export default function HealthDashboard({ userId }: HealthDashboardProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[linear-gradient(180deg,#c9edef_0%,#e0f4f3_100%)] text-slate-800">
+    <main className="min-h-screen bg-[linear-gradient(180deg,#e6f4f5_0%,#f4f9f9_100%)] text-slate-800">
       <div
         inert={logToDelete !== null}
-        className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-3xl px-4 py-8 sm:px-6"
       >
-        <header className="flex flex-col items-start gap-3 pt-4 sm:flex-row sm:items-center sm:gap-6">
+        <header className="flex items-center justify-between gap-4">
           <Link
-            className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
+            className="flex shrink-0 items-center gap-3.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             href="/"
             aria-label="Pausa, inicio"
           >
-            <img src="/logo.png" alt="Pausa logo" className="w-24 sm:w-28" />
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-sm">
+              <Pause aria-hidden="true" className="size-9 fill-current" />
+            </span>
+            <span>
+              <span className="block text-xl font-bold leading-none tracking-tight text-slate-900">
+                Pausa
+              </span>
+              <span className="text-xs font-medium text-teal-700">
+                Un espacio para ti
+              </span>
+            </span>
           </Link>
-          <section className="border-l-2 border-cyan-300 pl-4">
-            <h1 className="text-base font-semibold leading-6 tracking-tight text-slate-800 sm:text-lg sm:leading-7">
-              Registra tus síntomas y encuentra ideas sencillas de autocuidado
-              para acompañarte.
-            </h1>
-          </section>
           <SessionControls userId={userId} />
         </header>
 
-        <div className="mt-5 flex items-start gap-3 rounded-xl border border-orange-200/80 bg-orange-50/70 px-4 py-3 text-sm leading-5 text-slate-700">
+        <p className="mb-5 pl-2 mt-6 text-sm text-slate-600 sm:text-base">
+          Registra tus síntomas y encuentra ideas sencillas de autocuidado para
+          acompañarte.
+        </p>
+
+        <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200/80 bg-amber-50/90 px-4 py-3 text-xs leading-5 text-amber-900 sm:text-sm">
           <Info
             aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-orange-700"
+            className="mt-0.5 size-5 shrink-0 text-amber-600"
           />
           <p>
-            <strong className="font-semibold text-orange-700">
-              Un recordatorio:
-            </strong>{" "}
-            las sugerencias son de bienestar general y no sustituyen la atención
-            ni el diagnóstico médico. Para generar recomendaciones, el texto que
-            escribas y el nivel de malestar se envían a Groq; evita incluir
-            datos personales.
+            <strong className="font-semibold">Recordatorio:</strong> estas
+            sugerencias son de bienestar general y no sustituyen la atención
+            médica. El texto y el nivel de malestar que registres se envían a AI
+            para generar recomendaciones; evita incluir datos personales
+            sensibles.
           </p>
         </div>
 
         {storageError && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-orange-200 bg-white px-4 py-3 text-sm text-orange-800"
+            className="mb-4 rounded-xl border border-amber-200 bg-white px-4 py-3 text-sm text-amber-800"
           >
             {storageError}
           </p>
@@ -136,13 +142,13 @@ export default function HealthDashboard({ userId }: HealthDashboardProps) {
         {!isHydrated ? (
           <div
             aria-label="Cargando tu historial"
-            className="mt-5 h-60 animate-pulse rounded-3xl bg-white"
+            className="h-60 animate-pulse rounded-3xl bg-white"
           />
         ) : (
           <>
-            <div
+            <section
               key={draftId}
-              className="mt-4 min-w-0 overflow-hidden rounded-2xl border border-cyan-100 bg-white shadow-[0_8px_24px_rgba(8,145,178,0.07)]"
+              className="min-w-0 rounded-lg border border-slate-100 bg-white p-6 shadow-sm sm:p-8"
             >
               <SymptomForm
                 onSubmit={handleSubmit}
@@ -150,39 +156,52 @@ export default function HealthDashboard({ userId }: HealthDashboardProps) {
                   logs.length === 0 ? "Nuevo registro" : "Agregar otro registro"
                 }
               />
-              <AdviceChecklist
-                log={null}
-                onToggle={toggleAdvice}
-                onMarkUnable={markAdviceUnable}
-                onRetry={handleRetry}
-              />
-            </div>
-            <section
-              aria-label="Registros y recomendaciones"
-              className="mt-4 grid grid-cols-1 items-start gap-4 md:grid-cols-2"
-            >
-              {logs.map((log) => (
-                <HealthLogCard
-                  key={log.id}
-                  log={log}
-                  selected={log.id === selectedLogId}
-                  pendingIsActive={activeAdviceIds.has(log.id)}
-                  onDelete={(logId, button) => {
-                    deleteButtonRef.current = button;
-                    setLogToDelete(logId);
-                  }}
-                  onToggle={toggleAdvice}
-                  onMarkUnable={markAdviceUnable}
-                  onRetry={handleRetry}
-                />
-              ))}
+            </section>
+            <section aria-label="Registros y recomendaciones" className="mt-10">
+              <div className="mb-4 flex items-center justify-between px-1">
+                <h2 className="text-base font-bold text-slate-800">
+                  Tus registros anteriores
+                </h2>
+                <span className="rounded-lg border border-slate-200/70 bg-white/80 px-3 py-1 text-xs font-medium text-slate-500">
+                  {logs.length} {logs.length === 1 ? "registro" : "registros"}
+                </span>
+              </div>
+              {logs.length > 0 ? (
+                <div className="space-y-5">
+                  {logs.map((log) => (
+                    <HealthLogCard
+                      key={log.id}
+                      log={log}
+                      selected={log.id === selectedLogId}
+                      pendingIsActive={activeAdviceIds.has(log.id)}
+                      onDelete={(logId, button) => {
+                        deleteButtonRef.current = button;
+                        setLogToDelete(logId);
+                      }}
+                      onToggle={toggleAdvice}
+                      onMarkUnable={markAdviceUnable}
+                      onRetry={handleRetry}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-lg border border-dashed border-slate-300 bg-white/60 px-6 py-8 text-center text-sm text-slate-500">
+                  Tus registros aparecerán aquí cuando guardes el primero.
+                </p>
+              )}
             </section>
           </>
         )}
 
-        <footer className="mt-8 border-t border-cyan-100 pt-4 text-center text-xs leading-5 text-slate-500">
-          Tus registros se guardan en Supabase. Si necesitas apoyo médico,
-          comunícate con un profesional de salud.
+        <footer className="mt-12 space-y-1 border-t border-slate-200/70 pt-6 text-center text-xs leading-5 text-slate-400">
+          <p>
+            Tus registros se almacenan de forma privada en Supabase. Las
+            sugerencias se procesan mediante Groq AI.
+          </p>
+          <p>
+            Si experimentas síntomas persistentes o graves, consulta a un
+            profesional de la salud.
+          </p>
         </footer>
       </div>
       {logToDelete !== null && (

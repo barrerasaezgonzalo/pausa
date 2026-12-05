@@ -51,12 +51,12 @@ export default function SessionControls({ userId }: SessionControlsProps) {
   }
 
   return (
-    <div className="shrink-0">
+    <div className="shrink-0 ml-auto">
       <button
         type="button"
         onClick={signOut}
         disabled={isSigningOut}
-        className="cursor-pointer rounded-lg border border-cyan-200 bg-white px-3 py-2 text-xs font-semibold text-cyan-800 transition hover:bg-cyan-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="cursor-pointer rounded-lg border border-slate-200/80 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSigningOut ? "Cerrando..." : "Cerrar sesión"}
       </button>
