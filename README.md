@@ -209,6 +209,6 @@ src/
 supabase/          Migración SQL de la tabla existente
 tests/             Pruebas con servicios simulados
 ```
+<img width="850" height="1444" alt="screencapture" src="https://github.com/user-attachments/assets/35ad8ffe-53da-4745-b9df-447a40167c3b" />
 
-<img width="800" height="935" alt="screencapture" src="https://github.com/user-attachments/assets/830180d6-cbf6-495d-96a0-a408338344d6" />
 
